@@ -38,7 +38,7 @@ class SardDB {
       this._user  = saved.user;
       // جلب صلاحيات المستخدم من جدول users
       try {
-        const profile = await this._get('users', { id: `eq.${saved.user.id}`, select: 'org_id,role,full_name' });
+        const profile = await this._get('users', `id=eq.${saved.user.id}&select=org_id,role,full_name`);
         if (profile && profile[0]) {
           this._orgId = profile[0].org_id;
           this._role  = profile[0].role;
