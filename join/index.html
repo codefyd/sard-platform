@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>الانضمام لبرنامج السرد</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap"/>
+<style>
+:root{
+  --primary:#014979;--primary-dk:#013560;--primary-lt:#e8f2fb;
+  --gold:#b19738;--gold-lt:#faf3e0;--success:#1a7a4a;
+  --danger:#c0392b;--bg:#f4f6f9;--card-bg:#ffffff;
+  --text:#1e293b;--text-muted:#64748b;
+  --border:rgba(1,73,121,0.12);
+  --shadow-md:0 6px 24px rgba(1,73,121,0.13);
+  --shadow-lg:0 16px 48px rgba(1,73,121,0.18);
+  --radius:16px;--radius-sm:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+
+.card{background:var(--card-bg);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-lg);width:100%;max-width:420px;overflow:hidden;}
+
+/* header */
+.card-head{background:linear-gradient(145deg,var(--primary-dk),var(--primary));padding:28px 24px;text-align:center;position:relative;overflow:hidden;}
+.card-head::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M20 20h20v20H20zM0 0h20v20H0z'/%3E%3C/g%3E%3C/svg%3E");}
+.head-icon{width:60px;height:60px;background:rgba(255,255,255,.12);border-radius:16px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;border:1px solid rgba(255,255,255,.2);position:relative;}
+.head-icon i{font-size:1.6rem;color:var(--gold);}
+.card-head h1{font-size:1.25rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.card-head p{font-size:.85rem;color:rgba(255,255,255,.7);}
+
+/* body */
+.card-body{padding:24px;}
+
+/* states */
+.state{display:none;text-align:center;}
+.state.show{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* loading */
+.spinner{width:44px;height:44px;border:4px solid var(--primary-lt);border-top-color:var(--primary);border-radius:50%;animation:spin 1s linear infinite;margin:20px auto;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* info rows */
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);}
+.info-row:last-of-type{border:none;}
+.info-label{font-size:.8rem;color:var(--text-muted);font-weight:500;}
+.info-val{font-size:.88rem;font-weight:700;color:var(--text);}
+.badge-role{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:20px;font-size:.76rem;font-weight:700;}
+.role-supervisor{background:var(--primary-lt);color:var(--primary);}
+.role-teacher{background:var(--gold-lt);color:#7c6620;}
+
+/* form */
+.form-group{margin-bottom:14px;}
+.form-label{font-size:.84rem;font-weight:600;color:var(--text);margin-bottom:6px;display:block;}
+.form-input{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:'Tajawal',sans-serif;font-size:.92rem;color:var(--text);transition:border-color .2s;}
+.form-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(1,73,121,.1);}
+.form-input.err{border-color:var(--danger);}
+
+/* buttons */
+.btn-primary{width:100%;padding:13px;border:none;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--primary),var(--primary-dk));color:#fff;font-family:'Tajawal',sans-serif;font-size:.97rem;font-weight:800;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(1,73,121,.25);}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(1,73,121,.3);}
+.btn-primary:disabled{opacity:.6;transform:none;cursor:not-allowed;}
+
+/* error */
+.err-box{background:#fee2e2;border:1px solid #fca5a5;border-radius:var(--radius-sm);padding:12px 14px;font-size:.84rem;color:#991b1b;display:flex;align-items:flex-start;gap:8px;margin-bottom:16px;}
+.err-box i{flex-shrink:0;margin-top:2px;}
+
+/* success */
+.success-icon{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#d1fae5,#a7f3d0);display:inline-flex;align-items:center;justify-content:center;font-size:1.8rem;margin:8px auto 16px;border:2px solid #6ee7b7;}
+.goto-app{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:12px 28px;border-radius:var(--radius-sm);background:var(--primary);color:#fff;font-family:'Tajawal',sans-serif;font-size:.95rem;font-weight:800;text-decoration:none;transition:all .2s;box-shadow:0 4px 14px rgba(1,73,121,.25);}
+.goto-app:hover{background:var(--primary-dk);}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-head">
+    <div class="head-icon"><i class="fas fa-quran"></i></div>
+    <h1>برنامج السرد</h1>
+    <p id="headSub">جاري التحقق من الرابط...</p>
+  </div>
+
+  <div class="card-body">
+
+    <!-- loading -->
+    <div class="state show" id="stateLoading">
+      <div class="spinner"></div>
+      <p style="color:var(--text-muted);font-size:.85rem;">جاري التحقق من صلاحية الرابط...</p>
+    </div>
+
+    <!-- invalid -->
+    <div class="state" id="stateInvalid">
+      <div style="font-size:2.5rem;margin:8px 0 12px;">🔗</div>
+      <div style="font-weight:800;font-size:1rem;color:var(--danger);margin-bottom:6px;">الرابط غير صالح</div>
+      <p style="font-size:.84rem;color:var(--text-muted);line-height:1.7;" id="invalidMsg">
+        هذا الرابط منتهي الصلاحية أو تم إلغاؤه. تواصل مع مشرف المجمع للحصول على رابط جديد.
+      </p>
+    </div>
+
+    <!-- confirm invite info -->
+    <div class="state" id="stateConfirm">
+      <div style="font-size:.84rem;color:var(--text-muted);margin-bottom:16px;line-height:1.6;">
+        تمت دعوتك للانضمام إلى برنامج السرد. تحقق من التفاصيل أدناه ثم أدخل اسمك للمتابعة.
+      </div>
+      <div style="background:var(--primary-lt);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:18px;">
+        <div class="info-row"><span class="info-label">المجمع</span><span class="info-val" id="iOrgName">—</span></div>
+        <div class="info-row"><span class="info-label">الدورة</span><span class="info-val" id="iSessionName">—</span></div>
+        <div class="info-row"><span class="info-label">الصلاحية</span>
+          <span class="badge-role" id="iRole">—</span>
+        </div>
+        <div class="info-row" id="iHalaqaRow" style="display:none;">
+          <span class="info-label">الحلقة</span><span class="info-val" id="iHalaqa">—</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="userName">اسمك الكامل <span style="color:var(--danger)">*</span></label>
+        <input class="form-input" id="userName" type="text" placeholder="أحمد محمد الغامدي"/>
+      </div>
+
+      <div id="confirmErr" class="err-box" style="display:none;">
+        <i class="fas fa-circle-exclamation fa-sm"></i>
+        <span id="confirmErrMsg">خطأ</span>
+      </div>
+
+      <button class="btn-primary" id="btnJoin" onclick="doJoin()">
+        <i class="fas fa-right-to-bracket"></i> الانضمام والدخول
+      </button>
+    </div>
+
+    <!-- success -->
+    <div class="state" id="stateSuccess">
+      <div class="success-icon"><i class="fas fa-check"></i></div>
+      <div style="font-weight:800;font-size:1.05rem;color:var(--primary);margin-bottom:6px;">مرحباً بك!</div>
+      <p style="font-size:.84rem;color:var(--text-muted);line-height:1.7;">
+        تم تسجيل دخولك بنجاح. ستنتقل إلى برنامج السرد خلال ثوانٍ...
+      </p>
+      <a class="goto-app" id="appLink" href="#">
+        <i class="fas fa-arrow-left"></i> الانتقال للبرنامج الآن
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script src="../shared/supabase-client.js"></script>
+<script>
+var db       = new SardDB();
+var inviteData = null;   // بيانات الدعوة بعد التحقق
+var _token   = '';
+
+window.onload = async function(){
+  // استخرج التوكن من الـ URL
+  // يدعم: /join/TOKEN  أو  /join/?token=TOKEN  أو  /join/#TOKEN
+  var path  = window.location.pathname;        // /join/ABC123
+  var hash  = window.location.hash.slice(1);   // #ABC123
+  var query = new URLSearchParams(window.location.search).get('token'); // ?token=ABC123
+
+  _token = path.split('/').filter(Boolean).pop() || query || hash || '';
+
+  // إذا كان المسار هو "join" نفسه بدون توكن
+  if(_token === 'join' || !_token){
+    showInvalid('لا يوجد رابط دعوة في هذا الرابط.');
+    return;
+  }
+
+  try {
+    inviteData = await db.validateInvite(_token);
+    showConfirm(inviteData);
+  } catch(e){
+    showInvalid(e.message || 'الرابط غير صالح أو منتهي الصلاحية.');
+  }
+};
+
+function showState(id){
+  document.querySelectorAll('.state').forEach(function(el){ el.classList.remove('show'); });
+  document.getElementById(id).classList.add('show');
+}
+
+function showConfirm(data){
+  document.getElementById('headSub').textContent = data.org_name || 'برنامج السرد';
+  document.getElementById('iOrgName').textContent     = data.org_name     || '—';
+  document.getElementById('iSessionName').textContent = data.session_name || '—';
+
+  var roleEl  = document.getElementById('iRole');
+  var roleMap = { supervisor:'مشرف', teacher:'مسمّع' };
+  roleEl.textContent = roleMap[data.role] || data.role;
+  roleEl.className   = 'badge-role role-'+(data.role||'teacher');
+
+  if(data.halaqa){
+    document.getElementById('iHalaqaRow').style.display = '';
+    document.getElementById('iHalaqa').textContent = data.halaqa;
+  }
+
+  showState('stateConfirm');
+}
+
+function showInvalid(msg){
+  document.getElementById('headSub').textContent = 'رابط غير صالح';
+  document.getElementById('invalidMsg').textContent = msg;
+  showState('stateInvalid');
+}
+
+async function doJoin(){
+  var name = document.getElementById('userName').value.trim();
+  if(!name){
+    document.getElementById('userName').classList.add('err');
+    showErr('يرجى إدخال اسمك الكامل');
+    return;
+  }
+  document.getElementById('userName').classList.remove('err');
+  hideErr();
+
+  var btn = document.getElementById('btnJoin');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الدخول...';
+
+  try {
+    /* ── في الإنتاج: أنشئ Anonymous session أو magic-link ──
+       حالياً نحفظ الاسم والبيانات في sessionStorage
+       ونوجّه المستخدم للتطبيق */
+    var sessionData = {
+      name:        name,
+      orgId:       inviteData.org_id,
+      sessionId:   inviteData.session_id,
+      role:        inviteData.role,
+      halaqa:      inviteData.halaqa || '',
+      orgName:     inviteData.org_name,
+      sessionName: inviteData.session_name,
+      token:       _token,
+      joinedAt:    new Date().toISOString()
+    };
+    sessionStorage.setItem('sard_join', JSON.stringify(sessionData));
+
+    // زيادة عداد استخدام الرابط
+    try {
+      await db._fetch('POST', '/rest/v1/rpc/increment_invite_uses',
+        { p_token: _token });
+    } catch(e){ /* لا نوقف العملية */ }
+
+    // رابط التطبيق — يحتوي الـ orgId للتمييز بين المجمعات
+    var appUrl = '../app/index.html?org=' + inviteData.org_id
+                 + '&session=' + inviteData.session_id;
+    document.getElementById('appLink').href = appUrl;
+
+    showState('stateSuccess');
+    document.getElementById('headSub').textContent = 'أهلاً ' + name;
+
+    // توجيه تلقائي بعد ثانيتين
+    setTimeout(function(){ window.location.href = appUrl; }, 2000);
+
+  } catch(err){
+    showErr(err.message || 'حدث خطأ، حاول مجدداً');
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-right-to-bracket"></i> الانضمام والدخول';
+  }
+}
+
+function showErr(msg){
+  var el = document.getElementById('confirmErr');
+  document.getElementById('confirmErrMsg').textContent = msg;
+  el.style.display = 'flex';
+}
+function hideErr(){
+  document.getElementById('confirmErr').style.display = 'none';
+}
+</script>
+</body>
+</html>
